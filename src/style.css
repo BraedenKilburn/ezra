@@ -1,7 +1,7 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 
 :root {
-  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -42,6 +42,11 @@ body {
 
     p {
       font-size: clamp(1rem, 5vw, 1.6rem);
+    }
+
+    /* Hide the sentence until JS fills in the age; keeps its space to avoid a shift */
+    p:has(#age-timer:empty) {
+      visibility: hidden;
     }
 
     #age-timer {

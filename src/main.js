@@ -1,4 +1,3 @@
-import './style.css'
 import { formatters } from './age.js'
 
 const timerElement = document.querySelector('#age-timer')
