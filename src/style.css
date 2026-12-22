@@ -45,12 +45,24 @@ body {
     }
 
     #age-timer {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
       text-decoration: underline dotted;
       text-underline-offset: 0.2em;
 
       &:hover {
         opacity: 0.8;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 0.2em;
+        border-radius: 0.1em;
       }
     }
   }
