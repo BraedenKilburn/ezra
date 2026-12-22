@@ -33,7 +33,8 @@
   <body>
     <main>
       <h1>Hi, I'm Ezra</h1>
-      <p>I'm <button type="button" id="age-timer"></button> old</p>
+      <!-- Text can't flow around a button, so the whole sentence goes inside it -->
+      <p><button type="button">I'm <span id="age-timer"></span> old</button></p>
       <label>
         <progress id="year-progress" value="0"></progress>
         <span id="countdown">&nbsp;</span>

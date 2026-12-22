@@ -29,7 +29,8 @@ function saveMode() {
 }
 
 function updateTimer(now) {
-  const text = formatters[currentMode](now)
+  // Keep each number on the same line as its unit.
+  const text = formatters[currentMode](now).replace(/(\d) /g, '$1\u00a0')
   // Weeks and days rarely change, so don't touch the DOM every second.
   if (timerElement.textContent !== text) timerElement.textContent = text
 }
@@ -63,7 +64,7 @@ function tick() {
   timeout = setTimeout(tick, 1000 - (Date.now() % 1000))
 }
 
-timerElement.addEventListener('click', () => {
+document.querySelector('button').addEventListener('click', () => {
   currentMode = (currentMode + 1) % formatters.length
   updateTimer(new Date())
   saveMode()

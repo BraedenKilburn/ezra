@@ -57,18 +57,22 @@ body {
       accent-color: light-dark(#2b8a3e, #69db7c);
     }
 
-    #age-timer {
+    button {
       padding: 0;
       border: 0;
       background: none;
       color: inherit;
       font: inherit;
       font-variant-numeric: tabular-nums;
+      text-wrap: balance;
       cursor: pointer;
-      text-decoration: underline dotted;
-      text-underline-offset: 0.2em;
 
-      &:hover {
+      #age-timer {
+        text-decoration: underline dotted;
+        text-underline-offset: 0.2em;
+      }
+
+      &:hover #age-timer {
         opacity: 0.8;
       }
 
