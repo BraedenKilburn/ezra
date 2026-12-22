@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from 'bun:test'
-import { formatters } from './age.js'
+import { formatters, yearProgress } from './age.js'
 
 const originalTZ = process.env.TZ
 afterAll(() => {
@@ -43,3 +43,21 @@ for (const zone of ['America/Los_Angeles', 'Europe/London', 'Asia/Tokyo']) {
     })
   })
 }
+
+describe('yearProgress', () => {
+  test.each([
+    ['a week after turning 1', '2026-12-22T12:00:00-08:00', 2, 358, false],
+    ['the day before', '2026-12-14T23:59:59-08:00', 1, 1, false],
+    ['birthday morning, before the birth time', '2026-12-15T00:00:00-08:00', 1, 0, true],
+    ['the birth time', '2026-12-15T20:21:00-08:00', 2, 365, true],
+    ['the end of the birthday', '2026-12-15T23:59:59-08:00', 2, 365, true],
+    ['the day after', '2026-12-16T00:00:00-08:00', 2, 364, false],
+  ])('%s', (_name, now, nextAge, daysLeft, isBirthday) => {
+    expect(yearProgress(new Date(now))).toMatchObject({ nextAge, daysLeft, isBirthday })
+  })
+
+  test('fraction runs from 0 to 1 and resets at the birth time', () => {
+    expect(yearProgress(new Date('2026-12-15T20:20:59-08:00')).fraction).toBeCloseTo(1, 6)
+    expect(yearProgress(new Date('2026-12-15T20:21:00-08:00')).fraction).toBe(0)
+  })
+})

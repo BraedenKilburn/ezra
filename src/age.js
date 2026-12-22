@@ -1,7 +1,9 @@
 import {
   add,
+  differenceInCalendarDays,
   differenceInDays,
   differenceInWeeks,
+  differenceInYears,
   formatDuration,
   intervalToDuration,
 } from 'date-fns'
@@ -33,6 +35,21 @@ function weeksAndDays(now) {
 
 function days(now) {
   return formatDuration({ days: differenceInDays(now, birthDate, options) })
+}
+
+// How far Ezra is from one birthday to the next. The age changes at the birth
+// time, but the birthday itself lasts the whole calendar day.
+export function yearProgress(now) {
+  const age = differenceInYears(now, birthDate, options)
+  const last = add(birthDate, { years: age }, options)
+  const next = add(birthDate, { years: age + 1 }, options)
+  const daysLeft = differenceInCalendarDays(next, now, options)
+  return {
+    nextAge: age + 1,
+    daysLeft,
+    fraction: (now - last) / (next - last),
+    isBirthday: daysLeft === 0 || differenceInCalendarDays(now, last, options) === 0,
+  }
 }
 
 export const formatters = [full, weeksAndDays, days]
